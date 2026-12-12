@@ -1,21 +1,52 @@
 # compiled output
 /dist
+/build
 /node_modules
 /coverage
+/.nyc_output
+
+# typescript incremental cache
+*.tsbuildinfo
 
 # logs
 logs
 *.log
 npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
 
-# env
+# env / secrets
 .env
 .env.*
 !.env.example
 
 # sqlite
-/data/*.sqlite
-/data/*.sqlite-*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-shm
+*.db-wal
+
+# caches
+.vite
+.cache
+.temp
+.tmp
 
 # os
 .DS_Store
+Thumbs.db
+
+# ide
+/.idea
+.project
+.classpath
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
