@@ -1,0 +1,55 @@
+<main class="page">
+  <header class="header">
+    <h1>Задачи</h1>
+    <p class="muted">Учебный Todo List на NestJS</p>
+  </header>
+
+  {{#if error}}
+    <p class="error" role="alert">{{error}}</p>
+  {{/if}}
+
+  <form class="create" method="post" action="/todos">
+    <input type="hidden" name="filter" value="{{filter}}" />
+    <input
+      type="text"
+      name="title"
+      maxlength="200"
+      required
+      placeholder="Новая задача"
+      autocomplete="off"
+    />
+    <button type="submit">Добавить</button>
+  </form>
+
+  <nav class="filters" aria-label="Фильтр задач">
+    {{#each filters}}
+      <a href="{{href}}" class="{{#if active}}active{{/if}}">
+        {{label}}
+        <span>{{count}}</span>
+      </a>
+    {{/each}}
+  </nav>
+
+  {{#if todos.length}}
+    <ul class="list">
+      {{#each todos}}
+        <li class="item {{#if completed}}done{{/if}}">
+          <form method="post" action="/todos/{{id}}/toggle">
+            <input type="hidden" name="filter" value="{{../filter}}" />
+            <button type="submit" class="toggle" aria-label="Переключить статус">
+              {{#if completed}}Вернуть{{else}}Готово{{/if}}
+            </button>
+          </form>
+          <span class="title">{{title}}</span>
+          <a class="edit" href="/todos/{{id}}/edit?filter={{../filter}}">Изменить</a>
+          <form method="post" action="/todos/{{id}}/delete">
+            <input type="hidden" name="filter" value="{{../filter}}" />
+            <button type="submit" class="danger">Удалить</button>
+          </form>
+        </li>
+      {{/each}}
+    </ul>
+  {{else}}
+    <p class="empty">Пока нет задач в этом списке.</p>
+  {{/if}}
+</main>

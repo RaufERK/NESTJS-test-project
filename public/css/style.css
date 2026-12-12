@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --card: #fffdf8;
+  --text: #2b2a27;
+  --muted: #6f6b63;
+  --line: #e4dfd4;
+  --accent: #3d5a45;
+  --accent-text: #f7f4ec;
+  --danger: #8a3d3d;
+  --error-bg: #f8ecec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  width: min(40rem, calc(100% - 2rem));
+  margin: 3rem auto;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.muted,
+.empty {
+  color: var(--muted);
+}
+
+.muted a {
+  color: inherit;
+}
+
+.error {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.8rem;
+  background: var(--error-bg);
+  color: var(--danger);
+}
+
+.create {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+
+.create input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+}
+
+button,
+.edit {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filters a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.15rem;
+}
+
+.filters a.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.filters span {
+  color: var(--muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.item.done .title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.toggle,
+.danger,
+.edit {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+  text-decoration: none;
+  padding: 0.35rem 0.55rem;
+}
+
+.danger {
+  color: var(--danger);
+  border-color: #e4cfcf;
+}
+
+@media (max-width: 640px) {
+  .create,
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .item .title {
+    flex: 1 1 100%;
+  }
+}

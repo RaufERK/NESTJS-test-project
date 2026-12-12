@@ -1,0 +1,21 @@
+# compiled output
+/dist
+/node_modules
+/coverage
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# env
+.env
+.env.*
+!.env.example
+
+# sqlite
+/data/*.sqlite
+/data/*.sqlite-*
+
+# os
+.DS_Store
